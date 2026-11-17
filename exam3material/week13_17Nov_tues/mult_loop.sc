@@ -11,6 +11,7 @@ def mult(x: Z, y: Z): Z = {
   Contract(
     Requires( y >= 0 ),
     Ensures( Res[Z] == x*y )
+    
   )
 
   var total: Z = 0

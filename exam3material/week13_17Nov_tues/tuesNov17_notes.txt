@@ -18,6 +18,7 @@ Reminder: loop invariant(s)
 
 //what do we need here?
 
+
 while (condition) {
     Invariant(
         Modifies(list all variables modified in loop),
