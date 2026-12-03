@@ -7,12 +7,31 @@ import org.sireum._
 //return the smallest element in list
 def min(list: ZS): Z = {
     //contract?
+    Contract(
+        Requires(list.size > 0),
+
+        Ensures(
+            // what I am returning is less than or equal to all elements
+            // what I am returning is an element in the sequence.
+            All(0 until list.size) (k => (Res[Z] <= list(k))),
+            Exists(0 until list.size)(k => (Res[Z] == list(k))),
+        )
+    )
 
     var small: Z = list(0)
     var i: Z = 1
     
     while (i < list.size) {
-        //invariant?
+        //invariant
+        Invariant(
+            Modifies(i, small),
+            //bound the loop counter
+            i >= 1,
+            i<= list.size,
+            All(0 until i) (k => (small <= list(k))),
+            Exists(0 until i)(k => (small == list(k))),
+
+        )
 
         if (list(i) < small) {
             small = list(i)
