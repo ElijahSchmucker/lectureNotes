@@ -3,6 +3,7 @@ HW 11 due tonight
 Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
+    (sequences and global invariants)
     midterm equivalent in Canvas
 
 --> I'll post review material soon
@@ -57,23 +58,27 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+ age >= 0
 
---> setAge precondition?
+--> setAge precondition? a >= 0
 
---> setAge postcondition?
+
+--> setAge postcondition? age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
-
+        parameters: make sure to only allow parameters that won't 
+        violate the invariants
     - Modifies: list any global variables that are changed
+        Say that a global variable has changed
 
     - Ensures: describe impact of function on global variables
         Use In(globalVariable) to reference global variable
         value at beginning of function
-
+        describe how each global variable changes by the end of the function
 
 
 /////////////////////////////////////
@@ -104,6 +109,12 @@ def reverseSeq(seq: ZS): Unit = {
     i = i + 1
   }
 }
+0 until i seq(k) == In(seq)(seq.size -k - 1)
+seq(size -k - 1) == In(seq(k)
+)
+i until seq.size -k 
+
+seq.size for the contract
 
 
 
@@ -157,26 +168,36 @@ Functions:
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
 
+        No this would violate  the global invariant
+
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+    yes
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
-
+        nO only allowed to change by 1 at a time
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
-
+    yes
     Fan on, speed 3, rotate on. Can we call makeRotate()?
-
+    No because it would already be rotating
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
-
+    No because the speed is already five
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+    No because that speed isnt allowed
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
+    Yes
 
 
 
 setSpeed(speed: Z) preconditions?
+    Difference between speed and current speed is exactly 1
+    speed must be between 0-5
+    rotate on implies speed greater than or equal to three
+
 
 
     postconditions?
+    Describe how we are changing our curSpeed == speed
 
 ///////////////////////////
 
